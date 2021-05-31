@@ -1,9 +1,10 @@
-name: ci
+name: release
 
-on:
-  push:
-    branches:
-      - 'master'
+on: 
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release Version' 
 
 jobs:
   docker:
@@ -38,9 +39,10 @@ jobs:
           context: .
           platforms: linux/amd64
           push: true
+          build-args: |
+            "CHIA_BRANCH=1.1.6"
           tags: |
             guydavis/machinaris:latest
-            guydavis/machinaris:v0.1
+            guydavis/machinaris:v${{ github.event.inputs.version }}
             ghcr.io/guydavis/machinaris:latest
-            ghcr.io/guydavis/machinaris:v0.1
-            tag_with_ref: true
+            ghcr.io/guydavis/machinaris:v${{ github.event.inputs.version }}
