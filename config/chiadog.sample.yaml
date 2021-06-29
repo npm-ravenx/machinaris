@@ -1,6 +1,6 @@
 # This is useful to differentiate multiple chiadog
 # instances monitoring multiple harvesters
-notification_title_prefix: 'Machinaris'
+notification_title_prefix: 'Machinaris-Chia'
 log_level: INFO
 
 # Only one consumer can be enabled at a time, you can
