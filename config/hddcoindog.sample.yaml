@@ -1,9 +1,9 @@
-# This is useful to differentiate multiple hddcoindog
+# This is useful to differentiate multiple
 # instances monitoring multiple harvesters
 notification_title_prefix: 'Machinaris-HDDCoin'
 log_level: INFO
-coin_name: "hddcoin"
-coin_symbol: "hdd"
+coin_name: 'hddcoin'
+coin_symbol: 'hdd'
 
 # Only one consumer can be enabled at a time, you can
 # delete the section for the consumer which you aren't using
@@ -14,7 +14,7 @@ chia_logs:
     prefix: 'hddcoin'
     file_path: '~/.hddcoin/mainnet/log/debug.log'
 
-# Enable this and hddcoindog will ping a remote server every 5 minutes
+# Enable this and chiadog will ping a remote server every 5 minutes
 # That way you can know that the monitoring is running as expected
 #keep_alive_monitor:
 #  enable_remote_ping: false
