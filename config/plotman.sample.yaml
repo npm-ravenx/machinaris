@@ -101,7 +101,7 @@ plotting:
 
         # If you enable 'chia', plot in *parallel* with higher tmpdir_max_jobs and global_max_jobs
         # If you enable 'madmax', plot in *sequence* with very low tmpdir_max_jobs and global_max_jobs
-        type: chia
+        type: madmax
 
         chia:
                 # The stock plotter: https://github.com/Chia-Network/chia-blockchain
@@ -119,7 +119,6 @@ plotting:
                 n_buckets3: 256       # Default is 256
                 n_rmulti2: 1          # Default is 1
                 network_port: 8444    # Default is 8444, but use 9699 for Chives
-                waitforcopy: False    # Whether to wait for copy, default is False
 
         bladebit:
                 # BladeBit plotter: https://github.com/harold-b/bladebit
