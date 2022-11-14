@@ -95,61 +95,12 @@
                 <a class="nav-link" href="{{ url_for('plotting_jobs') }}">{{_('Jobs')}}</a>
             </li>
             <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('plotting_transfers') }}">{{_('Transfers')}}</a>
+            </li>
+            <li class="nav-item">
                 <a class="nav-link active" aria-current="page" href="{{ url_for('plotting_workers') }}">{{_('Workers')}}</a>
             </li>
         </ul>
-        <form method="POST" id="plotman-form" style="padding-bottom: 10px;">
-            <input type="hidden" id="hostname" name="hostname" />
-            <input type="hidden" id="blockchain" name="blockchain" />
-            <fieldset>
-                <b style="vertical-align: bottom; font-weight: 500">{{_('Archiving')}}: </b>
-                {% for plotter in plotters %}
-                <div class="btn-group">
-                    <button type="button" class="btn btn-outline-success dropdown-toggle" data-bs-toggle="dropdown"
-                        aria-expanded="false" id="{{ plotter.hostname }}_btn">
-                        {{ plotter.displayname }}:
-                        {% if plotter.archiving_status().lower() == 'disabled' %}
-                            {{_('Disabled')}}
-                        {% elif plotter.archiving_status().lower() == 'running' %}
-                            {{_('Running')}}
-                        {% elif plotter.archiving_status().lower() == 'stopped' %}
-                            {{_('Stopped')}}
-                        {% elif plotter.archiving_status().lower() == 'offline' %}
-                            {{_('Offline')}}
-                        {% else %}
-                            {{plotter.archiving_status()}}
-                        {% endif %}
-                    </button>
-                    <ul class="dropdown-menu bg-dark btn-outline-success">
-                        {% for worker in plotter.workers %}
-                        <li>
-                            <a class="dropdown-item text-white text-decoration-none" 
-                                data-bs-hostname="{{ plotter.hostname }}" 
-                                data-bs-blockchain="{{ worker.blockchain }}" 
-                                href="#" {% 
-                                if worker.archiving_status == 'disabled' %}
-                                data-bs-toggle="modal" data-bs-target="#disabledModal">
-                                <i class="fs-4 bi-dash-circle text-warning" title="{{_('Archiving is disabled.  See Settings | Plotting page.')}}"></i>
-                                {% elif worker.archiving_status == 'offline' %}
-                                data-bs-toggle="modal" data-bs-target="#offlineModal">
-                                <i class="fs-4 bi-dash-circle text-danger" title="{{_('Worker is offline.')}}"></i>
-                                {% elif worker.archiving_status == 'running' %}
-                                data-bs-toggle="modal" data-bs-target="#stopModal">
-                                <i class="fs-4 bi-stop-circle text-success" title="{{_('Stop Archiving')}}"></i>
-                                {% else %}
-                                data-bs-toggle="modal" data-bs-target="#startModal">
-                                <i class="fs-4 bi-play-circle text-success" title="{{_('Start Archiving')}}"></i>
-                                {% endif %}
-                                &nbsp;
-                                <span class="align-text-bottom">{{ worker.blockchain }}</span>
-                            </a>
-                        </li>
-                        {% endfor %}
-                    </ul>
-                </div>
-                {% endfor %}
-            </fieldset>
-        </form>
     </div>
 </nav>
 
@@ -168,38 +119,6 @@
         {% endif %}
         {% endwith %}
     </div>
-
-    <form method="POST" id="archiving-form">
-        <div class="p-3 mb-4 bg-light border rounded-3">
-            <div class="table-responsive">
-                <table id="data" class="table table-dark">
-                    <thead>
-                        <tr>
-                            {% for column in transfers.columns %}
-                            <th scope="col" class="text-success">{{ column }}</th>
-                            {% endfor %}
-                            <th scope="col" class="text-success"></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for row in transfers.rows %}
-                        <tr>
-                            {% for column in transfers.columns %}
-                                <td>{{ row[column] }}</td>
-                            {% endfor %}
-                            <td style="padding:0px">
-                                <!-- Careful, VS Code likes to wrap next line and break it. -->
-                                <a href="#" title="View Transfer Log" onclick='ArchivingLogs("archiving","{{ row['hostname'] }}","{{ row['fork'] }}","{{ row['plot_id'] }}","{{ row['log_file'] }}");return false;'>
-                                    <i class="fs-4 bi-file-text"></i>
-                                </a>
-                            </td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </form>
 
     <div class="p-1 mb-4 bg-light border rounded-3">
         {% for plotter in plotters %}
