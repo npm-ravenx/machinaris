@@ -103,9 +103,9 @@ plotting:
         type: madmax
 
         madmax:
-                # madMAx plotter: https://github.com/madMAx43v3r/chia-plotter
-                k: 30                 # The minimum K size for mainnet will probably be k30
-                mode: diskplot        # Either enable diskplot, or gpuplot. 
+                # Madmax plotter: https://github.com/guydavis/machinaris/wiki/MadMax
+                k: 32                 # The minimum K size for mainnet will probably be k30
+                mode: diskplot        # Either enable diskplot or gpuplot. 
                 n_threads: 4          # Default is 4, SLOWLY crank up if you have many cores
                 n_buckets: 256        # Default is 256
                 n_buckets3: 256       # Default is 256
